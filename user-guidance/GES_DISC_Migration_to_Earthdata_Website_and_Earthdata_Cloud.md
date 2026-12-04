@@ -8,7 +8,7 @@ As the Earth Science Data Systems (ESDS) Program moves toward a consolidated Ear
 ## For all GES DISC data users
 
 ### Discontinuation of GES DISC Help Desk email
-The gsfc-dl-help-disc@mail.nasa.gov email will no longer be active as the GES DISC Help Desk will transition to NASA's Earthdata Support email (earthdata-support@nasa.gov) on December 16, 2026. We kindly ask you to send any questions through this email, or by filling out the feedback form accessible on the [Contact Us](https://earthdata.nasa.gov/contact) on the NASA Earthdata website. The [Earthdata Forum](https://forum.earthdata.nasa.gov/) will continue to be monitored for any questions related to our data and services, where our staff and subject matter experts will continue to provide support.
+The gsfc-dl-help-disc@mail.nasa.gov email will no longer be active as the GES DISC Help Desk will transition to NASA's Earthdata Support email (earthdata-support@nasa.gov) on December 16, 2026. We kindly ask you to send any questions through this email, or by filling out the feedback form accessible on the [Contact Us](https://earthdata.nasa.gov/contact) page on the NASA Earthdata website. The [Earthdata Forum](https://forum.earthdata.nasa.gov/) will continue to be monitored for any questions related to our data and services, where our staff and subject matter experts will continue to provide support.
 
 
 ### Changes to HTTPS data access
