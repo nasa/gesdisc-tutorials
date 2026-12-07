@@ -162,3 +162,7 @@ cython_debug/
 notebooks/PM25_Ancillary_Files/mask_UScounty_MERRA2.nc
 notebooks/PM25_Ancillary_Files/mask_worldCountry_MERRA2.nc
 notebooks/PM25_Ancillary_Files/mask_worldPopulation_MERRA2.nc
+./data
+
+notebooks/2024/
+notebooks/daily_in_situ_co2_mlo.csv
