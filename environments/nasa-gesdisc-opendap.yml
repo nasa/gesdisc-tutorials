@@ -2,7 +2,7 @@ name: nasa-gesdisc-opendap
 channels:
   - conda-forge
 dependencies:
-  - python=3.11
+  - python=3.12
   - xarray=2025.4.0
   - dask
   - pandas
@@ -21,6 +21,7 @@ dependencies:
       - netcdf4==1.7.5
       - notebook
       - ipywidgets
+      - ipympl
       - widgetsnbextension
       - pandas-profiling
       - lxml

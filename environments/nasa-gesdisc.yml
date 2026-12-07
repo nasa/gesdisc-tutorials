@@ -17,10 +17,11 @@ dependencies:
   - earthaccess
   - pip
   - pip:
-      - netcdf4==1.7.4
+      - netcdf4==1.7.5
       - harmony-py
       - notebook
       - ipywidgets
+      - ipympl
       - widgetsnbextension
       - pandas-profiling
       - lxml
