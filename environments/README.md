@@ -6,7 +6,7 @@ In order to mitigate errors, GES DISC provides customized Anaconda YAML environm
 An Anaconda installation is required for installing custom environment files. We recommend installing `miniconda` for lightweight, terminal-based environment management, or the standard Anaconda Distribution, which includes a GUI (Anaconda Navigator) for managing environment files. `miniconda` installation steps can be accessed [here](https://www.anaconda.com/docs/getting-started/miniconda/install#quickstart-install-instructions), and Anaconda Distribution steps can be accessed [here](https://www.anaconda.com/docs/getting-started/anaconda/install), available for Windows/macOS/Linux.
 
 #### 2. Installing `nasa-gesdisc.yml`
-The `nasa-gesdisc.yml` environment contains a Python 3.10 installation that works with all of our how-tos *except* for our [OPeNDAP guides](https://disc.gsfc.nasa.gov/information/tools?keywords=cloud%20opendap&title=OPeNDAP%20In%20The%20Cloud) or ArcGIS tutorials. If you wish to access Cloud OPeNDAP, we recommend following the steps for installing `nasa-gesdisc-opendap.yml` outlined in step 3, or for utilizing ArcGIS tutorials, please install `nasa-gesdisc-arcgis.yml` by following step 4.
+The `nasa-gesdisc.yml` environment contains a Python 3.12 installation that works with all of our how-tos or ArcGIS tutorials. If you wish to access Cloud OPeNDAP, we recommend following the steps for installing `nasa-gesdisc-opendap.yml` outlined in step 3, or for utilizing ArcGIS tutorials, please install `nasa-gesdisc-arcgis.yml` by following step 4.
 
 - To install via a command line: 
   - Open a terminal, ensuring that the `conda` can be called.
@@ -20,7 +20,7 @@ The `nasa-gesdisc.yml` environment contains a Python 3.10 installation that work
   - Click the triangular "play" button to the right of the `nasa-gesdisc` environment tab, and click the "Open in Terminal" button to activate the environment in a terminal session
 
 #### 3. Installing `nasa-gesdisc-opendap.yml`
-The `nasa-gesdisc-opendap.yml` environment contains a Python 3.10 installation that *only* works with select OPeNDAP how-tos, which includes the `Pydap` library. If you are not accessing an OPeNDAP service with Python, we recommend installing the `nasa-gesdisc.yml` environment, outlined in step 2.
+The `nasa-gesdisc-opendap.yml` environment contains a Python 3.12 installation that *only* works with select OPeNDAP how-tos, which includes the `Pydap` library. If you are not accessing an OPeNDAP service with Python, we recommend installing the `nasa-gesdisc.yml` environment, outlined in step 2.
 
 - To install via a command line: 
   - Open a terminal, ensuring that the `conda` can be called.
@@ -34,7 +34,7 @@ The `nasa-gesdisc-opendap.yml` environment contains a Python 3.10 installation t
   - Click the triangular "play" button to the right of the `opendap` environment tab, and click the "Open in Terminal" button to activate the environment in a terminal session.
 
 #### 4. Installing `nasa-gesdisc-arcgis.yml`
-The `nasa-gesdisc-arcgis.yml` environment contains a Python 3.10 installation that *only* works with select ArcGIS how-tos.
+The `nasa-gesdisc-arcgis.yml` environment contains a Python 3.12 installation that *only* works with select ArcGIS how-tos.
 
 - To install via a command line: 
   - Open a terminal, ensuring that the `conda` can be called.
