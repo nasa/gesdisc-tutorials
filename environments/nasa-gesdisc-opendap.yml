@@ -3,14 +3,14 @@ channels:
   - conda-forge
 dependencies:
   - python=3.12
-  - xarray=2025.4.0
+  - xarray
   - dask
   - pandas
   - seaborn
   - matplotlib
   - ipympl
   - plotly
-  - numpy=1.25.2
+  - numpy
   - cartopy
   - h5netcdf
   - h5py
