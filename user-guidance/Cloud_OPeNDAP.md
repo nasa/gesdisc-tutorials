@@ -1,42 +1,42 @@
 # Cloud OPeNDAP
 
-GES DISC provides customized subsetting services for most of our data collections. One of these services is the (Open-source Project for a Network Data Access Protocol)[opendap.org/about], referred to as OPeNDAP. NASA Earthdata is implementing a (unified OPeNDAP server hosted inside the AWS cloud)[https://opendap.earthdata.nasa.gov/], or **Cloud OPeNDAP**, which offers optimized data access for the public. The transition to Cloud OPeNDAP will be smooth, but a few changes will be noticeable which may affect users' workflows that utilize certain programming languages or software clients. Below we describe these changes to familiarize users with the Cloud OPeNDAP service.
+GES DISC provides customized subsetting services for most of our data collections. One of these services is the [Open-source Project for a Network Data Access Protocol](opendap.org/about), referred to as OPeNDAP. NASA Earthdata is implementing a [unified OPeNDAP server hosted inside the AWS cloud](https://opendap.earthdata.nasa.gov/) , or **Cloud OPeNDAP**, which offers optimized data access for the public. The transition to Cloud OPeNDAP will be smooth, but a few changes will be noticeable which may affect users' workflows that utilize certain programming languages or software clients. Below we describe these changes to familiarize users with the Cloud OPeNDAP service.
 
 ## What is OPeNDAP?
-OPeNDAP is a server-based system that allows users to subset, aggregate, download, and analyze metadata on remote data files, referred to as "granules." Granules are accessed with URLs and the data can be downloaded with numerous software clients and desktop tools. These URLs can be manipulated to select variables and subset dimensions. Using Cloud OPeNDAP, users can access and generate these links. Users must create a free Earthdata account to access cloud OPeNDAP-enabled granules using (this guide)[https://urs.earthdata.nasa.gov/documentation/for_users/how_to_register].
+OPeNDAP is a server-based system that allows users to subset, aggregate, download, and analyze metadata on remote data files, referred to as "granules." Granules are accessed with URLs and the data can be downloaded with numerous software clients and desktop tools. These URLs can be manipulated to select variables and subset dimensions. Using Cloud OPeNDAP, users can access and generate these links. Users must create a free Earthdata account to access cloud OPeNDAP-enabled granules using [this guide](https://urs.earthdata.nasa.gov/documentation/for_users/how_to_register).
 
 ## What's New?
-1. OPeNDAP servers have traditionally been hosted locally (on-premises) at each (Distributed Active Archive Center (DAAC))[https://www.earthdata.nasa.gov/centers]. With Cloud OPeNDAP, all OPeNDAP-enabled granules from all DAACs are accessible under the same parent domain.
+1. OPeNDAP servers have traditionally been hosted locally (on-premises) at each [Distributed Active Archive Center (DAAC)](https://www.earthdata.nasa.gov/centers). With Cloud OPeNDAP, all OPeNDAP-enabled granules from all DAACs are accessible under the same parent domain.
 
-> ***Important note*****: GES DISC on-premises OPeNDAP servers will continue to be maintained as long as possible to allow users to adapt to the changes.**
+> ***Important note***: GES DISC on-premises OPeNDAP servers will continue to be maintained as long as possible to allow users to adapt to the changes.
 
-2. Cloud OPeNDAP-enabled granules have a different URL syntax than on-premises OPeNDAP granules. The granule URLs from on-premises servers reflect the organization of the local file directory system, but Cloud OPeNDAP-enabled granule URLs are organized using the (Content Metadata Repository (CMR))[https://cmr.earthdata.nasa.gov/search] collection (Concept ID)[https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html#c-concept-id] plus the dataset short name and version (Figures 1, 2).
+2. Cloud OPeNDAP-enabled granules have a different URL syntax than on-premises OPeNDAP granules. The granule URLs from on-premises servers reflect the organization of the local file directory system, but Cloud OPeNDAP-enabled granule URLs are organized using the [Content Metadata Repository (CMR)](https://cmr.earthdata.nasa.gov/search) collection [Concept ID](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html#c-concept-id) plus the dataset short name and version (Figures 1, 2).
 
-__placeholder Figure 1__
-__placeholder Figure 2__
+![][image1]
+![][image2]
+
 3. Cloud OPeNDAP uses different constraint expressions in URLs for subsetting and downloading selected variables. These differences are as follows:
 
-- On-Premises OPeNDAP Granule Subset URL:
-    - ...19800101.nc4.**nc4**?*T2M,T2MDEW*
- 
-- Cloud OPeNDAP-enabled Granule Subset URL
-    - ...19800101.nc4.**dap.nc4**?*dap4.ce=/T2M;/T2MDEW*
-The red text represents a partial granule name with the file format extension, the blue text represents the OPeNDAP action to download the subset in NetCDF4 format, and the green text represents the constraint expressions used to subset two variables (T2M and T2MDEW are from a M2T1NXSLV.5.12.4 granule).
+* On-Premises OPeNDAP Granule Subset URL: ...19800101.nc4.**nc4**?*T2M,T2MDEW* 
+* Cloud OPeNDAP-enabled Granule Subset URL: ...19800101.nc4.**dap.nc4**?*dap4.ce=/T2M;/T2MDE*
 
-> The regular represents a partial granule name with the file format extension, the bold text represents the OPeNDAP action to download the subset in NetCDF4 format, and the italicized text represents the constraint expressions used to subset two variables (T2M and T2MDEW are from a [M2T1NXSLV.5.12.4](https://disc.gsfc.nasa.gov/datasets/M2T1NXSLV_5.12.4/summary?keywords=M2T1NXSLV_5.12.4) granule).  
+> The regular text represents a partial granule name with the file format extension, the **bold** text represents the OPeNDAP action to download the subset in NetCDF4 format, and the *italicized* text represents the constraint expressions used to subset two variables (T2M and T2MDEW are from a [M2T1NXSLV.5.12.4](https://disc.gsfc.nasa.gov/datasets/M2T1NXSLV_5.12.4/summary?keywords=M2T1NXSLV_5.12.4) granule).  
 >  
 
-4. The directory trees and catalogs for OPeNDAP and THREDDS are not available in the Cloud. Tools that exploit these resources, such as Panoply and IDV, will not be able to browse through catalogs. Remote data access will continue to work for individual granule URLs.  
-5. GES DISC utilizes customized configurations for our on-premises OPeNDAP servers to enable dataset-specific modifications, whereas Cloud OPeNDAP is an enterprise service designed to be consistent across all data products.  
+4. The directory trees and catalogs for OPeNDAP and THREDDS are not available in the Cloud. Tools that exploit these resources, such as Panoply and IDV, will not be able to browse through catalogs. Remote data access will continue to work for individual granule URLs.
+   
+5. GES DISC utilizes customized configurations for our on-premises OPeNDAP servers to enable dataset-specific modifications, whereas Cloud OPeNDAP is an enterprise service designed to be consistent across all data products.
+
 6. Cloud OPeNDAP gets the metadata it needs from the cloud-hosted [DMR++ sidecar file](https://opendap.github.io/DMRpp-wiki/DMRpp.html), whereas on-premises OPeNDAP retrieves metadata from a local filesystem.  
-7. Some GES DISC on-premises servers are running older versions of the OPeNDAP software.  
+
+7.  Some GES DISC on-premises servers are running older versions of the OPeNDAP software.  
     
 
 ## How can I access Cloud OPeNDAP granules?
 
 There are several ways of accessing Cloud OPeNDAP granules.
 
-**The CMR Virtual Directory**
+### CMR Virtual Directory
 
 The CMR offers a virtual directory of all granules for every data collection. The granules are sorted temporally and organized into subdirectories by year, month, and day. To find links to the virtual directories for GES DISC datasets, users can visit the [CMR Search Provider Holdings Directory for GES DISC](https://cmr.earthdata.nasa.gov/search/site/collections/directory/GES_DISC/gov.nasa.eosdis) , where various collections, short names, versions, and links to their corresponding CMR Virtual Directory landing pages are listed (Figures 5, 6).
 
@@ -62,7 +62,7 @@ When the "Browse Granules" link is selected, users are taken to the CMR Virtual 
 
 >  
 
-**The OPeNDAP Data Request Web Form** 
+### OPeNDAP Data Request Web Form
 
 Each granule has a request web form, which provides a user interface for selecting variables, choosing a download encoding format, adjusting array subscripts, and then copying the data URL or clicking on the ***Get Data*** button to download the subset. An example of the web form is in Figure 8\.  
  
@@ -73,13 +73,11 @@ Each granule has a request web form, which provides a user interface for selecti
 
 > > > > >  
 
-### Differences between On-Premises and Cloud OPeNDAP
+## Differences between On-Premises and Cloud OPeNDAP
 
 The users of OPeNDAP will encounter changes as GES DISC transitions data collections to the Earthdata Cloud. This document explains the differences between the on-premises and cloud OPeNDAP servers in the context of these broad topics: DAP2 and DAP4 protocols, variable naming conventions, group hierarchies, modern data types, and downloaded data formats. Each of these topics are addressed in the Quick Summary and explained in more detail in the paragraphs below. 
 
- 
-
-**Quick Summary**
+### Quick Summary
 
 * As users adjust their workflows to work with Cloud OPeNDAP, we advise also transitioning from the DAP2 protocol to DAP4 for best results. Instructing software tools to use DAP4 is accomplished simply by changing the protocol of the granule's OPeNDAP URL from **https\://** to **dap4://**.  
 * Names of variables in group hierarchies look different because groups are flattened or hidden by on-premises OPeNDAP, but they are preserved in Cloud OPeNDAP.  
@@ -89,7 +87,7 @@ The users of OPeNDAP will encounter changes as GES DISC transitions data collect
 
  
 
-**DAP2 and DAP4 Protocols** 
+#### DAP2 and DAP4 Protocols 
 
 Data hosted on OPeNDAP servers can be accessed using both of OPeNDAP's Data Access Protocols: [DAP2 and DAP4](https://opendap.github.io/dap4-specification/DAP4.html) . DAP4 is an extension of DAP2 that includes support for dataset groups and new atomic data types.
 
@@ -107,7 +105,7 @@ As users adjust their workflows to work with cloud OPeNDAP, we advise them to al
 
  
 
-**Variable Name Differences Between On-Premises and Cloud OPeNDAP**
+#### Variable Name Differences Between On-Premises and Cloud OPeNDAP
 
 Because of variations in the on-premises and cloud OPeNDAP server configurations, variable names in group hierarchies do not exactly match. Group hierarchies are flattened or hidden by on-premises OPeNDAP, but are preserved in cloud OPeNDAP. The Table below contains representative examples of variable names as they appear in on-premises OPeNDAP, with groups flattened and/or hidden, and as they appear in cloud OPeNDAP with their full path. When groups are flattened, each slash (“/”) that indicates a directory level is replaced with an underscore (“\_”). When groups are hidden, the variable name appears without its full path. Users should be assured that the underlying variable data remains the same.
 
@@ -125,7 +123,7 @@ Because of variations in the on-premises and cloud OPeNDAP server configurations
 
 >  
 
-**Group Hierarchies are Flattened with DAP2 but are Preserved with DAP4**
+#### Group Hierarchies are Flattened with DAP2 but are Preserved with DAP4
 
 Cloud OPeNDAP preserves group hierarchies, but when users try to access them using the DAP2 protocol (i.e. with https\://), the service will return variables with their flattened names. When groups are flattened, each slash (“/”) that indicates a directory level is replaced with an underscore (“\_”). To retain the group hierarchy, it is necessary to use the DAP4 protocol (i.e. with dap4://). The table below contains examples of variable names in group hierarchies and how they appear when accessed using DAP2 and DAP4.
 
@@ -144,7 +142,7 @@ Users can resolve this error by requesting a DAP4 data model instead of DAP2. Wh
 
  
 
-**Modern Data Types require DAP4 Because They Cannot Be Represented in DAP2**
+#### Modern Data Types require DAP4 Because They Cannot Be Represented in DAP2
 
 When users try to access granules containing modern data types (e.g., int8, uint8, int64, compound, float(\*) *(a variable length array)*), from Cloud OPeNDAP using DAP2 with the https\:// protocol, the service will return an error response that includes this information: **"ERROR: You have asked this service to utilize the DAP2 data model to process your request. Unfortunately the requested dataset contains data types that cannot be represented in DAP2."**
 
@@ -154,7 +152,7 @@ Users can resolve this error by requesting a DAP4 data model instead of DAP2. Wh
 
  
 
-**DAP2-Incompatible Objects Cannot Be Converted to NetCDF-3 Format**
+#### DAP2-Incompatible Objects Cannot Be Converted to NetCDF-3 Format
 
 The OPeNDAP action "Download as NetCDF-3" will not work for data objects that require DAP4. Look for a button on the Cloud OPeNDAP Data Request Form like this: ![][image8]
 
@@ -182,13 +180,13 @@ Click on the button to see a message like this that provides a list of the objec
 
 Attempting to download DAP2-incompatible objects encoded as a NetCDF-3 file will return a message similar to the one above with a 400 ERROR return code. ***The solution is to ask for a different encoding: "Download as NetCDF-4".***
 
-#### Additional Info:
+##### Additional Info:
 
-### Enabled Collections
+**Enabled Collections**
 
 To view a table of all enabled collections, please visit the table inside the [How to Search and Load GES DISC Cloud OPeNDAP Collections Using Python](https://disc.gsfc.nasa.gov/information/howto?title=How%20to%20Search%20and%20Load%20GES%20DISC%20Cloud%20OPeNDAP%20Collections%20Using%20Python) tutorial linked [here](https://lb.gesdisc.eosdis.nasa.gov/meditor/notebookviewer/?notebookUrl=https://github.com/nasa/gesdisc-tutorials/blob/main/notebooks/How_to_Search_and_Load_Cloud_OPeNDAP.ipynb#enabled-collections-table). 
 
-### Additional Resources
+##### Additional Resources
 
 * [NASA OPeNDAP in the Cloud](https://opendap.earthdata.nasa.gov/)   
 * [OPeNDAP Data Access Client Tutorials](https://opendap.github.io/documentation/tutorials/DataAccessTutorials.html)   
