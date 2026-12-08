@@ -79,7 +79,7 @@ The users of OPeNDAP will encounter changes as GES DISC transitions data collect
 
 ### Quick Summary
 
-* As users adjust their workflows to work with Cloud OPeNDAP, we advise also transitioning from the DAP2 protocol to DAP4 for best results. Instructing software tools to use DAP4 is accomplished simply by changing the protocol of the granule's OPeNDAP URL from **https\://** to **dap4://**.  
+* As users adjust their workflows to work with Cloud OPeNDAP, we advise also transitioning from the DAP2 protocol to DAP4 for best results. Instructing software tools to use DAP4 is accomplished simply by changing the protocol of the granule's OPeNDAP URL from `https://` to `dap4://`.  
 * Names of variables in group hierarchies look different because groups are flattened or hidden by on-premises OPeNDAP, but they are preserved in Cloud OPeNDAP.  
 * Use the DAP4 protocol for granules with group hierarchies to avoid flattened variable names. Some grouped datasets in HDF5 format require DAP4.  
 * Modern data types require the use of the DAP4 protocol because they cannot be represented in DAP2.  
@@ -91,62 +91,56 @@ The users of OPeNDAP will encounter changes as GES DISC transitions data collect
 
 Data hosted on OPeNDAP servers can be accessed using both of OPeNDAP's Data Access Protocols: [DAP2 and DAP4](https://opendap.github.io/dap4-specification/DAP4.html) . DAP4 is an extension of DAP2 that includes support for dataset groups and new atomic data types.
 
-A helpful way to view the differences between DAP2 and DAP4 is to compare the OPeNDAP Data Request Forms: web pages that provide a visual inspection of the data file’s contents and the option to download variables of interest. The OPeNDAP Data Requests Forms indicate what protocol is being accessed with a “DAP2 Data Request Form” or “DAP4 Data Request Form” at the top of each web page.
+A helpful way to view the differences between DAP2 and DAP4 is to compare the OPeNDAP Data Request Forms -- web pages that provide a visual inspection of the data file’s contents and the option to download variables of interest. The OPeNDAP Data Requests Forms indicate what protocol is being accessed with a “DAP2 Data Request Form” or “DAP4 Data Request Form” at the top of each web page.
 
-* To view the DAP2 Request Form, append **.html** to the granule's OPeNDAP URL, e.g.: [https\://opendap.earthdata.nasa.gov/collections/C1276812863-GES\_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2\_100.tavg1\_2d\_slv\_Nx.19800101.nc4**.html**](https://opendap.earthdata.nasa.gov/collections/C1276812863-GES_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2_100.tavg1_2d_slv_Nx.19800101.nc4.html)  
-* To view the DAP4 Request Form, append **.dmr.html** to the granule's OPeNDAP URL, e.g.: [https\://opendap.earthdata.nasa.gov/collections/C1276812863-GES\_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2\_100.tavg1\_2d\_slv\_Nx.19800101.nc4**.dmr.html**](https://opendap.earthdata.nasa.gov/collections/C1276812863-GES_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2_100.tavg1_2d_slv_Nx.19800101.nc4.dmr.html)
+* To view the DAP2 Request Form, append `.html` to the granule's OPeNDAP URL, e.g.: [https\://opendap.earthdata.nasa.gov/collections/C1276812863-GES\_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2\_100.tavg1\_2d\_slv\_Nx.19800101.nc4.html](https://opendap.earthdata.nasa.gov/collections/C1276812863-GES_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2_100.tavg1_2d_slv_Nx.19800101.nc4.html)  
+* To view the DAP4 Request Form, append `.dmr.html` to the granule's OPeNDAP URL, e.g.: [https\://opendap.earthdata.nasa.gov/collections/C1276812863-GES\_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2\_100.tavg1\_2d\_slv\_Nx.19800101.nc4.dmr.html](https://opendap.earthdata.nasa.gov/collections/C1276812863-GES_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2_100.tavg1_2d_slv_Nx.19800101.nc4.dmr.html)
 
 Another way to view the differences between DAP2 and DAP4 protocols is using a software-based approach to retrieve the granule's metadata in a machine-readable XML (Extensible Markup Language) format.
 
-* To view DAP2 metadata, append **.ddx** to the granule's OPeNDAP URL, e.g.: [https\://opendap.earthdata.nasa.gov/collections/C1276812863-GES\_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2\_100.tavg1\_2d\_slv\_Nx.19800101.nc4**.ddx**](https://opendap.earthdata.nasa.gov/collections/C1276812863-GES_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2_100.tavg1_2d_slv_Nx.19800101.nc4.ddx)  
-* To view DAP4 metadata, append **.dmr.xml** to the granule's OPeNDAP URL, e.g.: [https\://opendap.earthdata.nasa.gov/collections/C1276812863-GES\_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2\_100.tavg1\_2d\_slv\_Nx.19800101.nc4**.dmr.xml**](https://opendap.earthdata.nasa.gov/collections/C1276812863-GES_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2_100.tavg1_2d_slv_Nx.19800101.nc4.dmr.xml)
+* To view DAP2 metadata, append `.ddx` to the granule's OPeNDAP URL, e.g.: [https\://opendap.earthdata.nasa.gov/collections/C1276812863-GES\_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2\_100.tavg1\_2d\_slv\_Nx.19800101.nc4.ddx](https://opendap.earthdata.nasa.gov/collections/C1276812863-GES_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2_100.tavg1_2d_slv_Nx.19800101.nc4.ddx)  
+* To view DAP4 metadata, append `.dmr.xml` to the granule's OPeNDAP URL, e.g.: [https\://opendap.earthdata.nasa.gov/collections/C1276812863-GES\_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2\_100.tavg1\_2d\_slv\_Nx.19800101.nc4.dmr.xml](https://opendap.earthdata.nasa.gov/collections/C1276812863-GES_DISC/granules/M2T1NXSLV.5.12.4%3AMERRA2_100.tavg1_2d_slv_Nx.19800101.nc4.dmr.xml)
 
-As users adjust their workflows to work with cloud OPeNDAP, we advise them to also transition from the DAP2 protocol to DAP4 for best results. DAP4 exhibits backward compatibility that is sufficient to enable gradual transitioning, and most of the common software tools for viewing and accessing data via OPeNDAP already support DAP4. Instructing software tools to use DAP4 is accomplished simply by changing the protocol of the granule’s OPeNDAP URL from **https\://** to **dap4://**.
+As users adjust their workflows to work with Cloud OPeNDAP, we advise them to also transition from the DAP2 protocol to DAP4 for best results. DAP4 exhibits backward compatibility that is sufficient to enable gradual transitioning, and most of the common software tools for viewing and accessing data via OPeNDAP already support DAP4. Instructing software tools to use DAP4 is accomplished simply by changing the protocol of the granule’s OPeNDAP URL from `https://` to `dap4://`.
 
  
 
 #### Variable Name Differences Between On-Premises and Cloud OPeNDAP
 
-Because of variations in the on-premises and cloud OPeNDAP server configurations, variable names in group hierarchies do not exactly match. Group hierarchies are flattened or hidden by on-premises OPeNDAP, but are preserved in cloud OPeNDAP. The Table below contains representative examples of variable names as they appear in on-premises OPeNDAP, with groups flattened and/or hidden, and as they appear in cloud OPeNDAP with their full path. When groups are flattened, each slash (“/”) that indicates a directory level is replaced with an underscore (“\_”). When groups are hidden, the variable name appears without its full path. Users should be assured that the underlying variable data remains the same.
+Because of variations in the on-premises and Cloud OPeNDAP server configurations, variable names in group hierarchies do not exactly match. Group hierarchies are flattened or hidden by on-premises OPeNDAP, but are preserved in Cloud OPeNDAP. The table below contains representative examples of variable names as they appear in on-premises OPeNDAP, with groups flattened and/or hidden, and as they appear in Cloud OPeNDAP with their full path. When groups are flattened, each slash (`/`) that indicates a directory level is replaced with an underscore (`\_`). When groups are hidden, the variable name appears without its full path. Users should be assured that the underlying variable data remains the same.
 
-***Note:*** In general, variable names should not begin with a leading slash "/". The exception to this rule is when they appear in an OPeNDAP DAP4 constraint expression.
+***Note:*** In general, variable names should not begin with a leading slash `/`. The exception to this rule is when they appear in an OPeNDAP DAP4 constraint expression.
 
 | Products | On-Premises OPeNDAP Variable Names | Cloud OPeNDAP Variable Names |
 | :---- | :---- | :---- |
-| **`Shortname:`** `OCO2_L2_Lite_FP Version: 11.2r Format: netCDF4 Groups: Flattened` | `xco2 xco2_quality_flag Preprocessors_xco2_strong_idp Preprocessors_xco2_weak_idp Retrieval_xco2_raw` | `/xco2 /xco2_quality_flag /Preprocessors/xco2_strong_idp /Preprocessors/xco2_weak_idp /Retrieval/xco2_raw` |
-| **`Shortname:`** `GPM_3IMERGHH Version: 07 Format: HDF5 Groups: Hidden` | `precipitation precipitationQualityIndex MWprecipitation IRprecipitation` | `/Grid/precipitation /Grid/precipitationQualityIndex /Grid/Intermediate/MWprecipitation /Grid/Intermediate/IRprecipitation` |
-| **`Shortname:`** `ML2T Version: 005 Format: HDFEOS5 Groups: Flattened and Hidden` | `Temperature_L2gpValue Temperature_APriori_L2gpValue WMOTPPressure_L2gpValue` | `/HDFEOS/SWATHS/Temperature/Data_Fields/L2gpValue /HDFEOS/SWATHS/Temperature_APriori/Data_Fields/L2gpValue /HDFEOS/SWATHS/WMOTPPressure/Data_Fields/L2gpValue` |
+|Shortname: `OCO2_L2_Lite_FP`<br> Version: `11.2r`<br> Format: `netCDF4`<br> Groups: `Flattened` | `xco2`<br> `xco2_quality_flag`<br> `Preprocessors_xco2_strong_idp`<br> `Preprocessors_xco2_weak_idp`<br> `Retrieval_xco2_raw` | `/xco2`<br> `/xco2_quality_flag`<br> `/Preprocessors/xco2_strong_idp`<br> `/Preprocessors/xco2_weak_idp`<br> `/Retrieval/xco2_raw` |
+|Shortname: `GPM_3IMERGHH`<br> Version: `07`<br> Format: `HDF5`<br> Groups: `Hidden` | `precipitation`<br> `precipitationQualityIndex`<br> `MWprecipitation`<br> `IRprecipitation` | `/Grid/precipitation`<br> `/Grid/precipitationQualityIndex`<br> `/Grid/Intermediate/MWprecipitation`<br> `/Grid/Intermediate/IRprecipitation` |
+|Shortname: `ML2T`<br> Version: `005`<br> Format: `HDFEOS5`<br> Groups: `Flattened and Hidden` | `Temperature_L2gpValue`<br> `Temperature_APriori_L2gpValue`<br> `WMOTPPressure_L2gpValue` | `/HDFEOS/SWATHS/Temperature/Data_Fields/L2gpValue`<br> `/HDFEOS/SWATHS/Temperature_APriori/Data_Fields/L2gpValue`<br> `/HDFEOS/SWATHS/WMOTPPressure/Data_Fields/L2gpValue` |
 
-> *Table 1: Examples of how the names of variables appear when the Group hierarchy is flattened and/or*
-
-> *hidden by the on-premises OPeNDAP server. Cloud OPeNDAP preserves the variable's full path.*
-
->  
+> *Table 1: Examples of how the names of variables appear when the Group hierarchy is flattened and/or hidden by the on-premises OPeNDAP server. Cloud OPeNDAP preserves the variable's full path.*
 
 #### Group Hierarchies are Flattened with DAP2 but are Preserved with DAP4
 
-Cloud OPeNDAP preserves group hierarchies, but when users try to access them using the DAP2 protocol (i.e. with https\://), the service will return variables with their flattened names. When groups are flattened, each slash (“/”) that indicates a directory level is replaced with an underscore (“\_”). To retain the group hierarchy, it is necessary to use the DAP4 protocol (i.e. with dap4://). The table below contains examples of variable names in group hierarchies and how they appear when accessed using DAP2 and DAP4.
+Cloud OPeNDAP preserves group hierarchies, but when users try to access them using the DAP2 protocol (i.e. with `https://`), the service will return variables with their flattened names. When groups are flattened, each slash (`/`) that indicates a directory level is replaced with an underscore (`\_`). To retain the group hierarchy, it is necessary to use the DAP4 protocol (i.e. with `dap4://`). The table below contains examples of variable names in group hierarchies and how they appear when accessed using DAP2 and DAP4.
 
-| OPeNDAP Protocol | ML2T\_005 Variable Names (flattened names use "\_" instead of "/") |
+| OPeNDAP Protocol | ML2T\_005 Variable Names (flattened names use `\_` instead of `/`) |
 | :---- | :---- |
-| **DAP2: https\://**url.text | `HDFEOS_SWATHS_Temperature_Data_Fields_L2gpValue HDFEOS_SWATHS_Temperature_APriori_Data_Fields_L2gpValue HDFEOS_SWATHS_WMOTPPressure_Data_Fields_L2gpValue` |
-| **DAP4: dap4://**url.text   | `/HDFEOS/SWATHS/Temperature/Data_Fields/L2gpValue /HDFEOS/SWATHS/Temperature_APriori/Data_Fields/L2gpValue /HDFEOS/SWATHS/WMOTPPressure/Data_Fields/L2gpValue` |
+| **DAP2:** `https://`url.text | `HDFEOS_SWATHS_Temperature_Data_Fields_L2gpValue`<br> `HDFEOS_SWATHS_Temperature_APriori_Data_Fields_L2gpValue`<br> `HDFEOS_SWATHS_WMOTPPressure_Data_Fields_L2gpValue` |
+| **DAP4:** `dap4://`url.text   | `/HDFEOS/SWATHS/Temperature/Data_Fields/L2gpValue`<br> `/HDFEOS/SWATHS/Temperature_APriori/Data_Fields/L2gpValue`<br> `/HDFEOS/SWATHS/WMOTPPressure/Data_Fields/L2gpValue` |
 
-> *Table 2: Examples of variable names in group hierarchies and how they appear when accessed using*
+> *Table 2: Examples of variable names in group hierarchies and how they appear when accessed using DAP2 and DAP4 protocols.*
 
-> *DAP2 and DAP4 protocols.*
+**Important Note:** Using the DAP2 protocol (`https://`) to access Cloud OPeNDAP datasets with group hierarchies may fail due to a [bug in the NetCDF-C library](https://github.com/Unidata/netcdf-c/issues/3130) . In this case, the error response from OPeNDAP will contain the message: `NetCDF: Name contains illegal characters`.
 
-**Important Note:** Using the DAP2 protocol (https\://) to access Cloud OPeNDAP datasets with group hierarchies may fail due to a [bug in the NetCDF-C library](https://github.com/Unidata/netcdf-c/issues/3130) . In this case, the error response from OPeNDAP will contain the message: **"NetCDF: Name contains illegal characters"**.
-
-Users can resolve this error by requesting a DAP4 data model instead of DAP2. When using a specific DAP client such as PyDAP, or any of the tools that rely on the NetCDF libraries, ***instruct the software to use DAP4 by changing the protocol of the OPeNDAP URL from https\:// to dap4://**.*
+Users can resolve this error by requesting a DAP4 data model instead of DAP2. When using a specific DAP client such as PyDAP, or any of the tools that rely on the NetCDF libraries, instruct the software to use DAP4 by changing the protocol of the OPeNDAP URL from `https://` to `dap4://`.
 
  
 
 #### Modern Data Types require DAP4 Because They Cannot Be Represented in DAP2
 
-When users try to access granules containing modern data types (e.g., int8, uint8, int64, compound, float(\*) *(a variable length array)*), from Cloud OPeNDAP using DAP2 with the https\:// protocol, the service will return an error response that includes this information: **"ERROR: You have asked this service to utilize the DAP2 data model to process your request. Unfortunately the requested dataset contains data types that cannot be represented in DAP2."**
+When users try to access granules containing modern data types (e.g., int8, uint8, int64, compound, float(\*) *(a variable length array)*), from Cloud OPeNDAP using DAP2 with the `https://` protocol, the service will return an error response that includes this information: `ERROR: You have asked this service to utilize the DAP2 data model to process your request. Unfortunately the requested dataset contains data types that cannot be represented in DAP2.`
 
-Users can resolve this error by requesting a DAP4 data model instead of DAP2. When using a specific DAP client such as PyDAP, or any of the tools that rely on the NetCDF libraries, ***instruct the software to use DAP4 by changing the protocol of the OPeNDAP URL from https\:// to dap4://**.*
+Users can resolve this error by requesting a DAP4 data model instead of DAP2. When using a specific DAP client such as PyDAP, or any of the tools that rely on the NetCDF libraries, instruct the software to use DAP4 by changing the protocol of the OPeNDAP URL from `https://` to `dap4://`.
 
 ***Note:*** Because of their configuration, on-premises OPeNDAP servers will either cast the modern data types as something that is DAP2-compatible (e.g., show an 8-bit integer as a 16-bit integer), or ignore them completely, as is the case with variable-length float data.
 
@@ -157,36 +151,32 @@ Users can resolve this error by requesting a DAP4 data model instead of DAP2. Wh
 The OPeNDAP action "Download as NetCDF-3" will not work for data objects that require DAP4. Look for a button on the Cloud OPeNDAP Data Request Form like this: ![][image8]
 
 Click on the button to see a message like this that provides a list of the objects in the file that cannot be represented in a NetCDF-3 file:
+```
+This dataset contains variables/attributes whose data types are not compatible with the NetCDF-3 data model. If your request includes any of these incompatible variables or attributes and you choose the “NetCDF-3” download encoding, your request will FAIL.
 
-> This dataset contains variables/attributes whose data types are not compatible with the NetCDF-3 data model. If your request includes any of these incompatible variables or attributes and you choose the “NetCDF-3” download encoding, your request will FAIL.
+\---:---:—:---:---:—:---:---:—:---:---:---:---:—:---:---:—:---:---
 
-> \---:---:—:---:---:—:---:---:—:---:---:---:---:—:---:---:—:---:---
+NetCDF-3 incompatible variables/attributes inventory:
 
-> NetCDF-3 incompatible variables/attributes inventory:
+UInt64 sounding\_id
 
-> UInt64 sounding\_id
+UInt64 missing\_value (attribute)
 
-> UInt64 missing\_value (attribute)
+*...(remaining variable/attribute names snipped)*
 
-> *...(remaining variable/attribute names snipped)*
+Group Preprocessors
 
-> Group Preprocessors
+Group Meteorology
 
-> Group Meteorology
+*...(remaining Group names snipped)*
 
-> *...(remaining Group names snipped)*
-
->  
+```
 
 Attempting to download DAP2-incompatible objects encoded as a NetCDF-3 file will return a message similar to the one above with a 400 ERROR return code. ***The solution is to ask for a different encoding: "Download as NetCDF-4".***
 
-##### Additional Info:
+### Additional Resources:
 
-**Enabled Collections**
-
-To view a table of all enabled collections, please visit the table inside the [How to Search and Load GES DISC Cloud OPeNDAP Collections Using Python](https://disc.gsfc.nasa.gov/information/howto?title=How%20to%20Search%20and%20Load%20GES%20DISC%20Cloud%20OPeNDAP%20Collections%20Using%20Python) tutorial linked [here](https://lb.gesdisc.eosdis.nasa.gov/meditor/notebookviewer/?notebookUrl=https://github.com/nasa/gesdisc-tutorials/blob/main/notebooks/How_to_Search_and_Load_Cloud_OPeNDAP.ipynb#enabled-collections-table). 
-
-##### Additional Resources
+To view a table of all enabled collections, please visit the table inside the [How to Search and Load Cloud OPeNDAP Collections Using Python]([https://disc.gsfc.nasa.gov/information/howto?title=How%20to%20Search%20and%20Load%20GES%20DISC%20Cloud%20OPeNDAP%20Collections%20Using%20Python](https://www.earthdata.nasa.gov/learn/tutorials/search-load-cloud-opendap-collections-using-python)) tutorial linked [here](https://lb.gesdisc.eosdis.nasa.gov/meditor/notebookviewer/?notebookUrl=https://github.com/nasa/gesdisc-tutorials/blob/main/notebooks/How_to_Search_and_Load_Cloud_OPeNDAP.ipynb#enabled-collections-table). 
 
 * [NASA OPeNDAP in the Cloud](https://opendap.earthdata.nasa.gov/)   
 * [OPeNDAP Data Access Client Tutorials](https://opendap.github.io/documentation/tutorials/DataAccessTutorials.html)   
