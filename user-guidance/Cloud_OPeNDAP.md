@@ -12,8 +12,8 @@ OPeNDAP is a server-based system that allows users to subset, aggregate, downloa
 
 2. Cloud OPeNDAP-enabled granules have a different URL syntax than on-premises OPeNDAP granules. The granule URLs from on-premises servers reflect the organization of the local file directory system, but Cloud OPeNDAP-enabled granule URLs are organized using the [Content Metadata Repository (CMR)](https://cmr.earthdata.nasa.gov/search) collection [Concept ID](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html#c-concept-id) plus the dataset short name and version (Figures 1, 2).
 
-![][image1]
-![][image2]
+![][../images/CloudOpendap_Fig1.png]
+![][image2-getfromEarthdataDSL]
 
 3. Cloud OPeNDAP uses different constraint expressions in URLs for subsetting and downloading selected variables. These differences are as follows:
 
@@ -35,6 +35,18 @@ OPeNDAP is a server-based system that allows users to subset, aggregate, downloa
 ## How can I access Cloud OPeNDAP granules?
 
 There are several ways of accessing Cloud OPeNDAP granules.
+
+### Data Access Tool on Earthdata Website
+
+For users that wish to generate multiple Cloud OPeNDAP links with subset constraints, the Data Access Tool on the Earthdata website (Figure 3) offers a subsetting service where users can input customized spatiotemporal filtering to generate a list of Cloud OPeNDAP subset URLs (Figure 4). 
+
+![][image3-seeBrandonsslide3]
+> *Figure 3: GES DISC Dataset Landing Page Subsetter tool, showing the "Get File Subsets using OPeNDAP" option for the M2T1NXSLV.5.12.4 dataset.*
+>
+![][image4-seeBrandonsslide4]
+> *Figure 4: GES DISC Subsetter results page, showing Cloud OPeNDAP links for the M2T1NXSLV.5.12.4 dataset, subsetted for the 2-meter_air_temperature varible over the global extent between 1980-01-01 and 1980-01-02. Note the syntax of the links includes the collection name, the granule name, and the download format extension.
+>
+
 
 ### CMR Virtual Directory
 
