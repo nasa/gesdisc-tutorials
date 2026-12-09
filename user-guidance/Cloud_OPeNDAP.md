@@ -203,4 +203,4 @@ To view a table of all enabled collections, please visit the table inside the [H
 
 ### Questions
 
-For any questions please reach out to [Earthdata Support](mailto:earthdata-support@nasa.gov) or on the [Earthdata Forum](https://forum.earthdata.nasa.gov/).
+For any questions please reach out to Earthdata Support (earthdata-support@nasa.gov) or visit the [Earthdata Forum](https://forum.earthdata.nasa.gov/).
