@@ -25,9 +25,9 @@ OPeNDAP is a server-based system that allows users to subset, aggregate, downloa
 3. Cloud OPeNDAP uses different constraint expressions in URLs for subsetting and downloading selected variables. These differences are as follows:
 
 * On-Premises OPeNDAP Granule Subset URL: ...19800101.nc4.**nc4**?*T2M,T2MDEW* 
-* Cloud OPeNDAP-enabled Granule Subset URL: ...19800101.nc4.**dap.nc4**?*dap4.ce=/T2M;/T2MDE*
+* Cloud OPeNDAP-enabled Granule Subset URL: ...19800101.nc4.**dap.nc4**?*dap4.ce=/T2M;/T2MDEW*
 
-> The regular text represents a partial granule name with the file format extension, the **bold** text represents the OPeNDAP action to download the subset in NetCDF4 format, and the *italicized* text represents the constraint expressions used to subset two variables (T2M and T2MDEW are from a [M2T1NXSLV.5.12.4](https://disc.gsfc.nasa.gov/datasets/M2T1NXSLV_5.12.4/summary?keywords=M2T1NXSLV_5.12.4) granule).  
+> The regular text represents a partial granule name with the file format extension, the **bold** text represents the OPeNDAP action to download the subset in NetCDF4 format, and the *italicized* text represents the constraint expressions used to subset two variables (T2M and T2MDEW are from a [M2T1NXSLV.5.12.4](https://doi.org/10.5067/VJAFPLI1CSIV) granule).  
 >  
 
 4. The directory trees and catalogs for OPeNDAP and THREDDS are not available in the Cloud. Tools that exploit these resources, such as Panoply and IDV, will not be able to browse through catalogs. Remote data access will continue to work for individual granule URLs.
@@ -47,11 +47,11 @@ There are several ways of accessing Cloud OPeNDAP granules.
 
 For users that wish to generate multiple Cloud OPeNDAP links with subset constraints, the Data Access Tool on the Earthdata website (Figure 3) offers a subsetting service where users can input customized spatiotemporal filtering to generate a list of Cloud OPeNDAP subset URLs (Figure 4). 
 
-![][image3-seeBrandonsslide3]
-> *Figure 3: CHANGE THIS CAPTION!!!!! GES DISC Dataset Landing Page Subsetter tool, showing the "Get File Subsets using OPeNDAP" option for the M2T1NXSLV.5.12.4 dataset.*
+![../images/CloudOpendap_Fig3.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/284-add-cloud-opendap-guidance-to-user-guidance-folder/images/CloudOpendap_Fig3.png)
+> *Figure 3: Data Access Tool, showing the "OPeNDAP URL" option for the M2T1NXSLV.5.12.4 dataset.*
 >
-![][image4-seeBrandonsslide4]
-> *Figure 4:    CHANGE THIS CAPTION!!!!! GES DISC Subsetter results page, showing Cloud OPeNDAP links for the M2T1NXSLV.5.12.4 dataset, subsetted for the 2-meter_air_temperature varible over the global extent between 1980-01-01 and 1980-01-02. Note the syntax of the links includes the collection name, the granule name, and the download format extension.
+![../images/CloudOpendap_Fig4.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/284-add-cloud-opendap-guidance-to-user-guidance-folder/images/CloudOpendap_Fig4.png)
+> *Figure 4: Data Access Tool results page, showing Cloud OPeNDAP links for the M2T1NXSLV.5.12.4 dataset, subsetted for the 2-meter_air_temperature varible over the global extent between 1980-01-01 and 1980-01-02. Note the syntax of the links includes the collection name, the granule name, constraint expression, and the download format extension.*
 >
 
 
@@ -199,4 +199,8 @@ To view a table of all enabled collections, please visit the table inside the [H
 
 * [NASA OPeNDAP in the Cloud](https://opendap.earthdata.nasa.gov/)   
 * [OPeNDAP Data Access Client Tutorials](https://opendap.github.io/documentation/tutorials/DataAccessTutorials.html)   
-* [NASA EOSDIS Earthdata Cloud Evolution](https://earthdata.nasa.gov/eosdis/cloud-evolution) 
+* [NASA EOSDIS Earthdata Cloud Evolution](https://earthdata.nasa.gov/eosdis/cloud-evolution)
+
+### Questions
+
+For any questions please reach out to [Earthdata Support](mailto:earthdata-support@nasa.gov) or on the [Earthdata Forum](https://forum.earthdata.nasa.gov/).
