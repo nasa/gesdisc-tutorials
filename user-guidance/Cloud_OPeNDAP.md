@@ -12,12 +12,12 @@ OPeNDAP is a server-based system that allows users to subset, aggregate, downloa
 
 2. Cloud OPeNDAP-enabled granules have a different URL syntax than on-premises OPeNDAP granules. The granule URLs from on-premises servers reflect the organization of the local file directory system, but Cloud OPeNDAP-enabled granule URLs are organized using the [Content Metadata Repository (CMR)](https://cmr.earthdata.nasa.gov/search) collection [Concept ID](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html#c-concept-id) plus the dataset short name and version (Figures 1, 2).
 
-![../images/CloudOpendap_Fig1.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/284-add-cloud-opendap-guidance-to-user-guidance-folder/images/CloudOpendap_Fig1.png)
+![../images/CloudOpendap_Fig1.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/main/images/CloudOpendap_Fig1.png)
 > *Figure 1: A diagram illustrating the structure of Cloud OPeNDAP links, using a M2T1NXSLV.5.12.4 granule as an example.*
 >
 
 
-![../images/CloudOpendap_Fig2.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/284-add-cloud-opendap-guidance-to-user-guidance-folder/images/CloudOpendap_Fig2.png)
+![../images/CloudOpendap_Fig2.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/main/images/CloudOpendap_Fig2.png)
 > *Figure 2: Click on the cloud icon to find the CMR Concept ID for the Cloud-Enabled M2T1NXSLV_5.12.4 dataset.*
 >
 
@@ -47,10 +47,10 @@ There are several ways of accessing Cloud OPeNDAP granules.
 
 For users that wish to generate multiple Cloud OPeNDAP links with subset constraints, the Data Access Tool on the Earthdata website (Figure 3) offers a subsetting service where users can input customized spatiotemporal filtering to generate a list of Cloud OPeNDAP subset URLs (Figure 4). 
 
-![../images/CloudOpendap_Fig3.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/284-add-cloud-opendap-guidance-to-user-guidance-folder/images/CloudOpendap_Fig3.png)
+![../images/CloudOpendap_Fig3.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/main/images/CloudOpendap_Fig3.png)
 > *Figure 3: Data Access Tool, showing the "OPeNDAP URL" option for the M2T1NXSLV.5.12.4 dataset.*
 >
-![../images/CloudOpendap_Fig4.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/284-add-cloud-opendap-guidance-to-user-guidance-folder/images/CloudOpendap_Fig4.png)
+![../images/CloudOpendap_Fig4.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/main/images/CloudOpendap_Fig4.png)
 > *Figure 4: Data Access Tool results page, showing Cloud OPeNDAP links for the M2T1NXSLV.5.12.4 dataset, subsetted for the 2-meter_air_temperature varible over the global extent between 1980-01-01 and 1980-01-02. Note the syntax of the links includes the collection name, the granule name, constraint expression, and the download format extension.*
 >
 
@@ -59,13 +59,13 @@ For users that wish to generate multiple Cloud OPeNDAP links with subset constra
 
 The CMR offers a virtual directory of all granules for every data collection. The granules are sorted temporally and organized into subdirectories by year, month, and day. To find links to the virtual directories for GES DISC datasets, users can visit the [CMR Search Provider Holdings Directory for GES DISC](https://cmr.earthdata.nasa.gov/search/site/collections/directory/GES_DISC/gov.nasa.eosdis) , where various collections, short names, versions, and links to their corresponding CMR Virtual Directory landing pages are listed (Figures 5, 6).
 
-![../images/CloudOpendap_Fig5.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/284-add-cloud-opendap-guidance-to-user-guidance-folder/images/CloudOpendap_Fig5.png)
+![../images/CloudOpendap_Fig5.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/main/images/CloudOpendap_Fig5.png)
 
 > *Figure 5: The [CMR Search Provider Holdings Directory for GES DISC](https://cmr.earthdata.nasa.gov/search/site/collections/directory/GES_DISC/gov.nasa.eosdis)* *, where a table for all of the EOSDIS holdings for GES DISC are listed by collection, short name, and version. Links to the CMR Virtual Directory landing pages for the first four collections are highlighted in the red box.* 
 
 >  
 
-![../images/CloudOpendap_Fig6.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/284-add-cloud-opendap-guidance-to-user-guidance-folder/images/CloudOpendap_Fig6.png)
+![../images/CloudOpendap_Fig6.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/main/images/CloudOpendap_Fig6.png)
 
 > *Figure 6: A section of the Provider Holdings Directory page for GES DISC, as in Figure 5, highlighting the M2T1NXSLV.5.12.4 collection used as an example in this document.*
 
@@ -75,7 +75,7 @@ When the "Browse Granules" link is selected, users are taken to the CMR Virtual 
 
  
 
-![../images/CloudOpendap_Fig7.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/284-add-cloud-opendap-guidance-to-user-guidance-folder/images/CloudOpendap_Fig7.png)
+![../images/CloudOpendap_Fig7.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/main/images/CloudOpendap_Fig7.png)
 
 > *Figure 7: A CMR Virtual Directory landing page, showing a link to the M2T1NXSLV.5.12.4 from 1980-01-01 and links to its Cloud OPeNDAP-enabled Data Request Form.*
 
@@ -86,7 +86,7 @@ When the "Browse Granules" link is selected, users are taken to the CMR Virtual 
 Each granule has a request web form, which provides a user interface for selecting variables, choosing a download encoding format, adjusting array subscripts, and then copying the data URL or clicking on the ***Get Data*** button to download the subset. An example of the web form is in Figure 8\.  
  
 
-![../images/CloudOpendap_Fig8.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/284-add-cloud-opendap-guidance-to-user-guidance-folder/images/CloudOpendap_Fig8.png)
+![../images/CloudOpendap_Fig8.png](https://raw.githubusercontent.com/nasa/gesdisc-tutorials/refs/heads/main/images/CloudOpendap_Fig8.png)
 
 > *Figure 8: Data Request Form for a Cloud OPeNDAP-enabled M2T1NXSLV.5.12.4 granule.*
 
